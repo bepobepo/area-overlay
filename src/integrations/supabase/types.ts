@@ -16,15 +16,16 @@ export type Database = {
     Tables: {
       disaster_searches: {
         Row: {
-          events: Json
+          events: NonNullable<Json>
           fetched_at: string
           filter_type: string
           id: string
           ny_day: string
           query_key: string
         }
+        ComputedFields: never
         Insert: {
-          events: Json
+          events: NonNullable<Json>
           fetched_at?: string
           filter_type: string
           id?: string
@@ -32,7 +33,7 @@ export type Database = {
           query_key?: string
         }
         Update: {
-          events?: Json
+          events?: NonNullable<Json>
           fetched_at?: string
           filter_type?: string
           id?: string
@@ -52,6 +53,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cron_token?: string
           job: string
